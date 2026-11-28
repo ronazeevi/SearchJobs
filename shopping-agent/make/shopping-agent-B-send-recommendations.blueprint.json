@@ -192,11 +192,59 @@
         "makeConnectionId": 13110044
       },
       "mapper": {
-        "input": "אתה סוכן קניות אישי. המשימה: להמליץ על מוצרים לקנייה בישראל לפי הבקשה הבאה. אתה רק ממליץ, לא קונה.\n\nמוצר: {{2.`2`}}\nמחיר מקסימלי כולל משלוח: {{2.`3`}} ₪\nלמי ולאיזה שימוש: {{2.`4`}}\nיודעת איזה סוג: {{2.`5`}}\nמאפייני חובה: {{2.`6`}}\nמאפיינים רצויים: {{2.`7`}}\nלא מתאים: {{2.`8`}}\nמותגים: {{2.`9`}}\nיד שנייה: {{2.`10`}} (מצב מינימלי: {{2.`11`}}, אתרים: {{2.`12`}})\nהזמנה מחו\"ל: {{2.`13`}} (אתרים: {{2.`14`}})\nתוך כמה ימי עסקים להגיע: {{2.`15`}}\nאיך לקבל: {{2.`16`}} {{2.`17`}}\nכמה המלצות: {{2.`20`}}\nהערות: {{2.`22`}}\n\nתוצאות חיפוש אמיתיות (JSON של SerpApi):\nגוגל שופינג ישראל:\n{{substring(6.data; 0; 25000)}}\n\nגוגל ישראל:\n{{substring(7.data; 0; 20000)}}\n\nכללים:\n- בחר **רק** מוצרים שמופיעים בתוצאות למעלה. אסור להמציא מוצר, חנות, מחיר או קישור. הקישור הוא בדיוק product_link או link מהתוצאה.\n- מחיר: price או extracted_price מהתוצאה (או מחיר שכתוב ב-snippet). אם אין, \"מחיר לא מופיע, לבדוק בקישור\".\n- התאמה גמישה: מאפיין שמשתמע משם המוצר נחשב מתקיים (למשל \"בקבוק תרמי עם קש\" = יש קש). מה שלא ברור, סמן \"לבדוק\".\n- **תמיד** תחזיר את מספר ההמלצות שביקשה, אם יש בתוצאות בכלל מוצרים מהסוג הזה. קודם מה שעומד בכל התנאים. אם אין מספיק, השלם בהכי קרובים וסמן כל אחד בתווית ברורה: \"⚠️ מעט מעל התקציב (X ₪)\", \"⚠️ מחו״ל\", \"⚠️ לא בטוח שיש קש\" וכו'. לעולם אל תכתוב שורות ריקות כמו \"אין הצעה\".\n- יד שנייה רק אם ביקשה. אתרי חו״ל רק אם לא בחרה \"רק מישראל\" (אם כן, מותר רק כהשלמה עם תווית ⚠️).\n- לכל המלצה: תמונה לא צריך. שם המוצר, חנות (source), מחיר, משלוח אם כתוב, משפט \"למה זה מתאים לך\", וקישור כפתור \"לצפייה במוצר\".\n- בסוף: שורה אחת \"מה אפשר לשנות כדי לקבל יותר\" רק אם רוב ההמלצות מסומנות ⚠️.\n- בלי Markdown ובלי ```. החזר HTML בלבד בתוך <div dir=\"rtl\"> עם כותרת, רשימה ממוספרת, ובסוף: \"הסוכן רק ממליץ. לפני קנייה לבדוק מחיר סופי, אחריות ומדיניות החזרה.\""
+        "input": "אתה סוכן קניות אישי. המשימה: להמליץ על מוצרים לקנייה בישראל לפי הבקשה הבאה. אתה רק ממליץ, לא קונה.\n\nמוצר: {{2.`2`}}\nמחיר מקסימלי כולל משלוח: {{2.`3`}} ₪\nלמי ולאיזה שימוש: {{2.`4`}}\nיודעת איזה סוג: {{2.`5`}}\nמאפייני חובה: {{2.`6`}}\nמאפיינים רצויים: {{2.`7`}}\nלא מתאים: {{2.`8`}}\nמותגים: {{2.`9`}}\nיד שנייה: {{2.`10`}} (מצב מינימלי: {{2.`11`}}, אתרים: {{2.`12`}})\nהזמנה מחו\"ל: {{2.`13`}} (אתרים: {{2.`14`}})\nתוך כמה ימי עסקים להגיע: {{2.`15`}}\nאיך לקבל: {{2.`16`}} {{2.`17`}}\nכמה המלצות: {{2.`20`}}\nהערות: {{2.`22`}}\n\nתוצאות חיפוש אמיתיות (JSON של SerpApi):\nגוגל שופינג ישראל:\n{{substring(6.data; 0; 25000)}}\n\nגוגל ישראל:\n{{substring(7.data; 0; 20000)}}\n\nכללים:\n- בחר **רק** מוצרים שמופיעים בתוצאות למעלה. אסור להמציא מוצר, חנות, מחיר או קישור. הקישור הוא בדיוק product_link או link מהתוצאה.\n- מחיר: price או extracted_price מהתוצאה (או מחיר שכתוב ב-snippet). אם אין, \"מחיר לא מופיע, לבדוק בקישור\".\n- התאמה גמישה: מאפיין שמשתמע משם המוצר נחשב מתקיים (למשל \"בקבוק תרמי עם קש\" = יש קש). מה שלא ברור, סמן \"לבדוק\".\n- **תמיד** תחזיר את מספר ההמלצות שביקשה, אם יש בתוצאות בכלל מוצרים מהסוג הזה. קודם מה שעומד בכל התנאים. אם אין מספיק, השלם בהכי קרובים וסמן כל אחד בתווית ברורה: \"⚠️ מעט מעל התקציב (X ₪)\", \"⚠️ מחו״ל\", \"⚠️ לא בטוח שיש קש\" וכו'. לעולם אל תכתוב שורות ריקות כמו \"אין הצעה\".\n- יד שנייה רק אם ביקשה. אתרי חו״ל רק אם לא בחרה \"רק מישראל\" (אם כן, מותר רק כהשלמה עם תווית ⚠️).\n- בסוף, רק אם רוב ההמלצות עם אזהרה: טיפ קצר מה לשנות בבקשה כדי לקבל יותר.\n\nפורמט התשובה: החזר JSON יחיד בלבד, בלי טקסט נוסף, בלי Markdown ובלי ```. מתחיל ב-{ ומסתיים ב-}.\n{\"summary\":\"משפט אחד על מה נמצא\",\"offers\":[{\"name\":\"שם המוצר קצר\",\"store\":\"שם החנות\",\"price\":\"79 ₪\",\"shipping\":\"משלוח 19 ₪ או ריק\",\"why\":\"משפט אחד למה זה מתאים\",\"warning\":\"⚠️ אזהרה קצרה או ריק\",\"link\":\"הקישור המדויק מהתוצאה\"}],\"tip\":\"טיפ או ריק\"}\n- name עד 60 תווים. why עד 120 תווים. warning ריק אם עומד בכל התנאים.\n- link חייב להיות URL מלא אחד בלבד מהתוצאות."
       },
       "metadata": {
         "designer": {
           "x": 900,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 8,
+      "module": "json:ParseJSON",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "json": "{{trim(replace(replace(3.answer; \"```json\"; \"\"); \"```\"; \"\"))}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 9,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{8.offers}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1500,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 10,
+      "module": "util:TextAggregator",
+      "version": 1,
+      "parameters": {
+        "feeder": 9,
+        "rowSeparator": ""
+      },
+      "mapper": {
+        "value": "<tr><td style=\"padding:0 0 14px 0;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"border:1px solid #ece4ef;border-radius:14px;background:#ffffff;\"><tr><td style=\"padding:16px 18px;font-family:Arial,sans-serif;direction:rtl;text-align:right;\"><div style=\"font-size:13px;color:#8b5cf6;font-weight:bold;\">#{{9.__IMTINDEX__}} · {{9.store}}</div><div style=\"font-size:17px;font-weight:bold;color:#2b2233;margin:4px 0 6px;\">{{9.name}}</div><div style=\"font-size:22px;font-weight:bold;color:#db2777;\">{{9.price}} <span style=\"font-size:13px;color:#7a6f82;font-weight:normal;\">{{9.shipping}}</span></div><div style=\"font-size:14px;color:#4b4453;margin:8px 0;\">{{9.why}}</div><div style=\"font-size:13px;color:#c2410c;margin:0 0 10px;\">{{9.warning}}</div><a href=\"{{9.link}}\" style=\"display:inline-block;background:#8b5cf6;color:#ffffff;text-decoration:none;padding:9px 18px;border-radius:10px;font-size:14px;font-weight:bold;\">לצפייה ולקנייה ←</a></td></tr></table></td></tr>"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1800,
           "y": 0
         }
       }
@@ -214,11 +262,11 @@
         ],
         "subject": "🛍️ ההמלצות שלך: {{2.`2`}}",
         "bodyType": "rawHtml",
-        "content": "{{3.answer}}"
+        "content": "<div dir=\"rtl\" style=\"background:#f6f1ec;padding:20px 12px;font-family:Arial,sans-serif;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;margin:0 auto;\"><tr><td style=\"background:#8b5cf6;background:linear-gradient(90deg,#8b5cf6,#ec4899);border-radius:16px;padding:20px;color:#ffffff;text-align:right;\"><div style=\"font-size:14px;opacity:.9;\">🛍️ סוכן הקניות שלך</div><div style=\"font-size:22px;font-weight:bold;margin-top:4px;\">ההמלצות שלך: {{2.`2`}}</div><div style=\"font-size:14px;margin-top:6px;\">עד {{2.`3`}} ₪ · {{8.summary}}</div></td></tr><tr><td style=\"height:14px;\"></td></tr>{{10.text}}<tr><td style=\"font-size:13px;color:#7a6f82;text-align:right;padding:4px 6px;\">{{8.tip}}</td></tr><tr><td style=\"font-size:12px;color:#7a6f82;text-align:right;padding:10px 6px;\">🔒 הסוכן רק ממליץ. לפני קנייה לבדוק מחיר סופי, אחריות ומדיניות החזרה.</td></tr></table></div>"
       },
       "metadata": {
         "designer": {
-          "x": 1200,
+          "x": 2100,
           "y": 0
         }
       }
@@ -244,7 +292,7 @@
       },
       "metadata": {
         "designer": {
-          "x": 1500,
+          "x": 2400,
           "y": 0
         }
       }

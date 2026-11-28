@@ -5,7 +5,7 @@
 | קובץ | מה הוא עושה |
 |---|---|
 | [`shopping-agent-A-intake.blueprint.json`](shopping-agent-A-intake.blueprint.json) | **תרחיש A (מיידי):** Tally Watch New Responses → Google Sheets Add a Row ללשונית `בקשות`. ממלא ברירות מחדל לשדות ריקים (`ifempty`) ומחשב `תאריך שליחה` (YYYYMMDD) מהתשובה "מתי לשלוח". סטטוס `חדש`. |
-| [`shopping-agent-B-send-recommendations.blueprint.json`](shopping-agent-B-send-recommendations.blueprint.json) | **תרחיש B (מתוזמן):** Sheets Search Rows (סטטוס `חדש`) → פילטר "הגיע יום השליחה" → **שני חיפושים ב-SerpApi: גוגל שופינג ישראל + גוגל ישראל** (מוצרים אמיתיים עם חנות, מחיר וקישור) → Make AI Ask (מודל large) בוחר מתוך התוצאות האמיתיות בלבד וכותב HTML → Gmail שולח **לכתובת מהשורה** → Sheets Update Row סטטוס `נשלחו המלצות`. |
+| [`shopping-agent-B-send-recommendations.blueprint.json`](shopping-agent-B-send-recommendations.blueprint.json) | **תרחיש B (מתוזמן):** Sheets Search Rows (סטטוס `חדש`) → פילטר "הגיע יום השליחה" → **שני חיפושים ב-SerpApi: גוגל שופינג ישראל + גוגל ישראל** (מוצרים אמיתיים עם חנות, מחיר וקישור) → Make AI Ask (מודל large) בוחר מתוך התוצאות האמיתיות בלבד ומחזיר JSON → Parse JSON → Iterator + Text aggregator בונים כרטיס HTML מעוצב לכל הצעה (שם, חנות, מחיר, אזהרה, כפתור "לצפייה ולקנייה") → Gmail שולח **לכתובת מהשורה** → Sheets Update Row סטטוס `נשלחו המלצות`. |
 | [`requests-sheet-headers.csv`](requests-sheet-headers.csv) | שורת הכותרות של הלשונית `בקשות` (עמודות A עד X). |
 
 ## הקמה
