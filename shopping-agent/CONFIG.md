@@ -524,3 +524,25 @@ initial_events:
 7. Deployments במצב מושהה → Run now → Unpause.
 8. Make: תרחישים C ו-D.
 9. דשבורד: לשונית "קניות".
+
+---
+
+## 12. מה מוגדר בפועל: גרסת Make
+
+הקונפיגורציה למעלה היא של העיצוב המלא, ש**עוד לא הוקם**. מה ש**רץ ונבדק** הוא שני תרחישי Make ([`make/`](make/README.md)):
+
+| הגדרה | ערך בפועל |
+|---|---|
+| מודל | Make AI Toolkit, `ai-tools:Ask`, `model: large` (חיבור Make AI של החשבון) |
+| רמת מאמץ | אין פרמטר כזה ב-Make AI. המאמץ נקבע ע"י המבנה: 2 חיפושים ותשובה אחת |
+| כלים | אין tool use. Make מריץ את הכלים לפני ה-AI: HTTP → `https://serpapi.com/search.json` פעמיים |
+| חיפוש 1 | `engine=google_shopping`, `q=<מוצר>`, `gl=il`, `hl=iw`, `location=Israel`, `num=40`, `json_restrictor=shopping_results[].{title,source,price,extracted_price,old_price,product_link,link,delivery,second_hand_condition,rating,reviews}` |
+| חיפוש 2 | `engine=google`, `q=<מוצר> מחיר`, `gl=il`, `hl=iw`, `google_domain=google.co.il`, `num=20`, `json_restrictor=organic_results[].{title,link,source,snippet,rich_snippet},inline_products,immersive_products` |
+| מפתח | SerpApi API key בשדה `api_key` של שני מודולי ה-HTTP (לא בקוד, לא בגיט) |
+| Prompt | פרטי הבקשה מהגיליון + התוצאות (עד 25,000 + 20,000 תווים). כללים: רק מהתוצאות, קישור מדויק, מחיר רק אם כתוב, התאמה גמישה, תמיד N המלצות עם ⚠️ להשלמות. פלט: JSON `{summary, offers[{name, store, price, shipping, why, warning, link}], tip}` |
+| עיבוד פלט | `json:ParseJSON` → `builtin:BasicFeeder` (offers) → `util:TextAggregator` (כרטיס HTML לכל הצעה) |
+| מייל | `google-email:sendAnEmail`, `bodyType: rawHtml`, נמען `{{עמודת מייל בשורה}}` |
+| טריגר | תרחיש A: Tally מיידי. תרחיש B: Schedule כל 3 שעות + פילטר `תאריך שליחה ≤ היום` |
+| עלות | חינם בתוכניות החינמיות: Make (~1,000 operations בחודש), SerpApi (2 חיפושים לבקשה) |
+
+**נבדק:** 28.11.2026, בקשה "בקבוק נירוסטה עם קש", עד 50 ₪, רק חדש, מישראל. התקבל מייל עם הצעות אמיתיות. **עוד לא נבדק:** המייל בעיצוב כרטיסים (נבנה אחרי הבדיקה).

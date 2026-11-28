@@ -351,3 +351,46 @@ flowchart TB
 | Anthropic | עד 1.50$ ליום × 30 + בקשות חדשות ≈ **עד 50$ לחודש** בתקרה. בפועל פחות, כי בימים בלי בקשות פתוחות הריצה קצרה |
 
 > כדי לחסוך: כשאין בקשות פתוחות, אפשר להשהות את ה-deployments (Pause) ולהפעיל מחדש עם בקשה חדשה.
+
+---
+
+## 9. מה נבנה בפועל: גרסת Make
+
+העיצוב למעלה הוא היעד. מה שרץ היום ([`make/`](make/README.md)) הוא גרסה פשוטה בלי Managed Agents: אותו טופס, אותו גיליון, אותו מייל, ובאמצע **שני חיפושים אמיתיים ב-SerpApi וצעד AI אחד**.
+
+```mermaid
+flowchart LR
+    ME(["אני"]) -->|ממלאת| TALLY["טופס Tally<br/>tally.so/r/QoVkZG"]
+
+    subgraph A["Make A: קליטה (מיידי)"]
+        A1["Tally: Watch New Responses"] --> A2["Sheets: Add a Row<br/>ברירות מחדל + תאריך שליחה"]
+    end
+    TALLY --> A1
+    A2 --> REQ[("Google Sheets<br/>בקשות")]
+
+    subgraph B["Make B: המלצות (כל 3 שעות)"]
+        B1["Sheets: Search Rows<br/>סטטוס חדש"] --> F{"תאריך שליחה<br/>≤ היום?"}
+        F -->|כן| S1["HTTP: SerpApi<br/>Google Shopping ישראל"]
+        S1 --> S2["HTTP: SerpApi<br/>גוגל ישראל"]
+        S2 --> AI["Make AI Toolkit<br/>בוחר רק מהתוצאות → JSON"]
+        AI --> P["Parse JSON"] --> IT["Iterator: הצעה אחת"] --> AG["Text aggregator<br/>כרטיסי HTML"]
+        AG --> GM["Gmail: מייל HTML<br/>לכתובת מהטופס"]
+        GM --> UP["Sheets: Update Row<br/>נשלחו המלצות"]
+    end
+    REQ --> B1
+    S1 <-.-> WEB[("Google")]
+    S2 <-.-> WEB
+    UP --> REQ
+    GM --> ME
+```
+
+| | העיצוב המלא | מה שרץ היום |
+|---|---|---|
+| מוח | Claude (claude-opus-5-5) ב-Managed Agents | Make AI Toolkit, מודל large |
+| חיפוש | `web_search` + `web_fetch`, כמה שצריך | 2 קריאות SerpApi קבועות |
+| אימות | נכנס לדף המוצר ובודק מאפיינים, מחיר ומשלוח | רק מה שכתוב בתוצאת החיפוש, השאר מסומן ⚠️ |
+| זיכרון | גיליון + מחברת (memory store) | גיליון בלבד |
+| מייל | ביום השליחה, לכתובת מהטופס | אותו דבר, כרטיסי HTML |
+| עלות | עד ~50$ לחודש | חינם (Make, SerpApi בתוכנית החינמית) |
+
+**שיפור עתידי:** הסינון לא מושלם. מאפיין שלא מופיע בכותרת (נירוסטה, קש) לא נבדק בפועל. השלב הבא הוא להחליף את צעד ה-AI בסוכן שנכנס לדף המוצר ומאמת, כלומר לעבור לעיצוב המלא.
